@@ -14,7 +14,6 @@
     - IBZKPT from self consistent run becomes KPOINTS for this run.
     - Make sure you run with vasp_ncl when using spin-orbit coupling
     - INCAR settings as above plus:
-        - `ICHARGE = 11` (Non self consistent calculation)
         - `NELMIN = 5` (VASP terminates when total energy is converged. Our new KPOINTS have zero weighting so do not contribute to total energy - so we must force VASP to do minimum number of steps)
         - `IBRION = 1` (Pulay might blow up)
 
