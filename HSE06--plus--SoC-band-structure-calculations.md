@@ -11,7 +11,6 @@
 
     - This does not need to finish,  we just need to generate IBZKPT (Unlike DFT calculations, a Hartee-Fock calculation can NOT be continued from an existing CHGCAR file since the non-local exchange is not determined by the charge density but by the density matrix and/or the KS-orbitals).
 
-
     - INCAR settings:
         - `ISYM = 0` as spin-oribt coupling can lower the symmetry
         - `NSW = 0` as it is a static calculation
@@ -19,23 +18,30 @@
 * Step two: Non-self-consistent run
 
     - IBZKPT from self consistent run becomes KPOINTS for this run.
-    - Make sure you run with vasp_ncl when using spin-orbit coupling
     - INCAR settings as above plus:
         - `NELMIN = 5` (VASP terminates when total energy is converged. Our new KPOINTS have zero weighting so do not contribute to total energy - so we must force VASP to do minimum number of steps)
-    
-An alternative would be to do the steps above without hybrid (using GGA=PE) to generate a WAVECAR. This is then used as starting point for step 2.
+    - KPAR:
+        - As this is a computationally demanding calculation, we do not want to overkill on the density of k-points. I have found that 0.02 angstrom spacing gives accurate results. To generate this I use my spacetools.py script: 
 
+    spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 -d 0.02 -p 0.5 0.0 0.5
 
+which gives the number of k-points in the first leg of the kroute and the length of each BZ-vector in k-space. I then input this into Keith's kroute script to generate the route. Text is deleted from this file and it is amended to the IBZKPT of the previous run. The number of k-points at the top of the file must be changed.
+
+    - Parallelisation: For hybrid calculations NPAR=no.of core, no other option available. But we can use KPAR. Example: Set GaAs to 24 , NBANDS = 24 and run on 1 node (1x24cores) with KPAR=1 (NPAR=24). Or set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference. Make sure you set NPAR.
 
 *  Step three: Post-processing
 
-    - Using the scripts from Jonathan to produce band structures, band gaps
-    - Using effective mass scripts
- 
+    - Use Jonathan's scripts for generating bandstructures. Run 'bandenergies' first and then 'bandstructure' with file amended:
+        - change output filename and title on graph
+        - change high symmetry points
+        - change the (reciprocal) lattice vectors. You can get these using spacetools.py. Example:
+            
+            spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 
 
-Is it better to get WAVECAR from none-hybrid bandstructure and then use this as starting calculation in hybrid bandstructure?
+Question: Is it better to get WAVECAR from non-hybrid bandstructure and then use this as starting calculation in hybrid bandstructure? It gives errors on the first electronic loop for me: "PZSTEIN parameter number 4 had an illegal value"
 
 Sources:
 
 http://tss-issues.group.shef.ac.uk/wiki/doku.php?id=hse_vasp_band_structure
 http://cms.mpi.univie.ac.at/vasp/vasp/Accurate_DOS_Band_structure_calculations.html
+https://www.nsc.liu.se/~pla/blog/2012/11/26/vaspkpar2/
