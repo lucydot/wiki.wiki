@@ -1,12 +1,3 @@
-
-
-* Setup:
-
-    - Make sure you use the vasp_ncl binary with SoC
-    - Request bigmem nodes (128GB RAM) on Archer with 
-
-        - `-l select=[nodes]:bigmem=true` 
-
 * Step one: Self-consistent run 
 
     - This does not need to finish,  we just need to generate IBZKPT (Unlike DFT calculations, a Hartee-Fock calculation can NOT be continued from an existing CHGCAR file since the non-local exchange is not determined by the charge density but by the density matrix and/or the KS-orbitals).
@@ -14,6 +5,9 @@
     - INCAR settings:
         - `ISYM = 0` as spin-oribt coupling can lower the symmetry
         - `NSW = 0` as it is a static calculation
+    
+    - Submission:
+        - Use the vasp_ncl binary
 
 * Step two: Non-self-consistent run
 
@@ -25,7 +19,16 @@
 
             `spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 -d 0.02 -p 0.5 0.0 0.5`
 
-    - Parallelisation: For hybrid calculations NPAR=no.of core, no other option available. But we can use KPAR. Example: Set no. of bands in GaAs to 24 , NBANDS = 24 and run on 1 node (1x24cores) with KPAR=1 (NPAR=24). Or set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference. Make sure you set NPAR.
+    - Parallelisation: 
+        - For hybrid calculations NPAR=no.of core, no other option available...
+        - ....But we can use KPAR. 
+        - Example one: Set no. of bands in GaAs to 24 , NBANDS = 24 and run on 1 node (1x24cores) with KPAR=1 (NPAR=24). 
+        - Example two: Set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference. 
+        - Make sure you set NPAR flag.
+
+    - Submission as above plus:
+        - Request bigmem nodes (128GB RAM) on Archer with 
+        `-l select=[nodes]:bigmem=true` 
 
 *  Step three: Post-processing
 
@@ -35,6 +38,7 @@
         - change the (reciprocal) lattice vectors. You can get these using spacetools.py. Example:
             
             `spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 `
+
 
 Question: Is it better to get WAVECAR from non-hybrid bandstructure and then use this as starting calculation in hybrid bandstructure? It gives errors on the first electronic loop for me: "PZSTEIN parameter number 4 had an illegal value"
 
