@@ -21,13 +21,11 @@
     - INCAR settings as above plus:
         - `NELMIN = 5` (VASP terminates when total energy is converged. Our new KPOINTS have zero weighting so do not contribute to total energy - so we must force VASP to do minimum number of steps)
     - KPAR:
-        - As this is a computationally demanding calculation, we do not want to overkill on the density of k-points. I have found that 0.02 angstrom spacing gives accurate results. To generate this I use my spacetools.py script: 
+        - As this is a computationally demanding calculation, we do not want to overkill on the density of k-points. I have found that 0.02 angstrom spacing gives accurate results. To generate this I use my spacetools.py script which gives the number of k-points in the first leg of the kroute and the length of each BZ-vector in k-space. I then input this into Keith's kroute script to generate the route. Text is deleted from the output file and it is amended to the IBZKPT of the previous run. The number of k-points at the top of the file must be changed.: 
 
-    spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 -d 0.02 -p 0.5 0.0 0.5
+            `spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 -d 0.02 -p 0.5 0.0 0.5`
 
-which gives the number of k-points in the first leg of the kroute and the length of each BZ-vector in k-space. I then input this into Keith's kroute script to generate the route. Text is deleted from this file and it is amended to the IBZKPT of the previous run. The number of k-points at the top of the file must be changed.
-
-    - Parallelisation: For hybrid calculations NPAR=no.of core, no other option available. But we can use KPAR. Example: Set GaAs to 24 , NBANDS = 24 and run on 1 node (1x24cores) with KPAR=1 (NPAR=24). Or set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference. Make sure you set NPAR.
+    - Parallelisation: For hybrid calculations NPAR=no.of core, no other option available. But we can use KPAR. Example: Set no. of bands in GaAs to 24 , NBANDS = 24 and run on 1 node (1x24cores) with KPAR=1 (NPAR=24). Or set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference. Make sure you set NPAR.
 
 *  Step three: Post-processing
 
@@ -36,7 +34,7 @@ which gives the number of k-points in the first leg of the kroute and the length
         - change high symmetry points
         - change the (reciprocal) lattice vectors. You can get these using spacetools.py. Example:
             
-            spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 
+            `spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 `
 
 Question: Is it better to get WAVECAR from non-hybrid bandstructure and then use this as starting calculation in hybrid bandstructure? It gives errors on the first electronic loop for me: "PZSTEIN parameter number 4 had an illegal value"
 
