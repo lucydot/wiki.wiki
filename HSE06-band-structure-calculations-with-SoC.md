@@ -32,12 +32,15 @@
 
 *  Step three: Post-processing
 
-    - Use Jonathan's scripts for generating bandstructures. Run 'bandenergies' first and then 'bandstructure' with file amended:
-        - change output filename and title on graph
-        - change high symmetry points
-        - change the (reciprocal) lattice vectors. You can get these using spacetools.py. Example:
+    - Use Jonathan's scripts for generating bandstructures. 
+        - Run script 'bandenergies' to generate two output files
+        - Amend the script 'bandstructure':
+            - change output filename and title on graph
+            - change high symmetry points
+            - change the (reciprocal) lattice vectors. You can get these using spacetools.py. Example:
             
             `spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 `
+        - Run the script 'bandstructure'
 
 
 Question: Is it better to get WAVECAR from non-hybrid bandstructure and then use this as starting calculation in hybrid bandstructure? It gives errors on the first electronic loop for me: "PZSTEIN parameter number 4 had an illegal value"
