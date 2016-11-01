@@ -23,7 +23,7 @@
         - For hybrid calculations NPAR=no.of core, no other option available...
         - ....But we can use KPAR. 
         - Example one: Set no. of bands in GaAs to 24 , NBANDS = 24 and run on 1 node (1x24cores) with KPAR=1 (NPAR=24). 
-        - Example two: Set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference. 
+        - Example two: Set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference (for 500 k-points, GaAs took 3 hours on Archer with this setup).
         - Make sure you set NPAR flag.
 
     - Submission as above plus:
