@@ -20,11 +20,12 @@
             `spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 -d 0.02 -p 0.5 0.0 0.5`
 
     - Parallelisation: 
+        - I manually set NPAR,KPAR and NBANDS. NBANDS should be set according to the number of bands used by vasp in the first step. You may want to round up or down a little so that there are no cores sitting idle. This will depend upon NPAR, KPAR and cores/node.
         - For hybrid calculations NPAR=no.of core, no other option available...
         - ....But we can use KPAR. 
         - Example one: Set no. of bands in GaAs to 24 , NBANDS = 24 and run on 1 node (1x24cores) with KPAR=1 (NPAR=24). 
         - Example two: Set KPAR=4 (NPAR=24) with NBANDS=24 and run on 4 nodes (4x24 cores). This should speed up nicely as outlined in last reference (for 500 k-points, GaAs took 3 hours on Archer with this setup).
-        - Make sure you set NPAR flag.
+        - Advice taken from Peter Larsson's blog: https://www.nsc.liu.se/~pla/
 
     - Submission as above plus:
         - Request bigmem nodes (128GB RAM) on Archer with 
