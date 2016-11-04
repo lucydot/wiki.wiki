@@ -1,4 +1,4 @@
-* Step one: Self-consistent run 
+* Step one: Generate IBZKPT
 
     - This does not need to finish,  we just need to generate IBZKPT (Unlike DFT calculations, a Hartee-Fock calculation can NOT be continued from an existing CHGCAR file since the non-local exchange is not determined by the charge density but by the density matrix and/or the KS-orbitals).
 
@@ -9,7 +9,7 @@
     - Submission:
         - Use the vasp_ncl binary
 
-* Step two: Non-self-consistent run
+* Step two: Band structure calculation
 
     - IBZKPT from self consistent run becomes KPOINTS for this run.
     - INCAR settings as above plus:
