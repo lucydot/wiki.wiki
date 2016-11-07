@@ -1,4 +1,4 @@
-* Step one: Generate IBZKPT
+* **Step one: Generate IBZKPT**
 
     - This does not need to finish,  we just need to generate IBZKPT (Unlike DFT calculations, a Hartee-Fock calculation can NOT be continued from an existing CHGCAR file since the non-local exchange is not determined by the charge density but by the density matrix and/or the KS-orbitals). [Input files found here](https://github.com/lucydot/wiki/blob/master/bs_hybrid_SoC/input_one.tgz).
 
@@ -9,7 +9,7 @@
     - Submission:
         - Use the vasp_ncl binary
 
-* Step two: Band structure calculation
+* **Step two: Band structure calculation**
 
     - [Input files found here](https://github.com/lucydot/wiki/blob/master/bs_hybrid_SoC/input_two.tgz).
 
@@ -17,7 +17,11 @@
     - INCAR settings as above plus:
         - `NELMIN = 5` (VASP terminates when total energy is converged. Our new KPOINTS have zero weighting so do not contribute to total energy - so we must force VASP to do minimum number of steps)
     - KPAR:
-        - As this is a computationally demanding calculation, we do not want to overkill on the density of k-points. I have found that 0.02 angstrom spacing gives accurate results. To generate this I use my [spacetools.py script](https://github.com/lucydot/scripts/blob/master/bitsbobs/spacetools.py) which gives the number of k-points in the first leg of the kroute and the length of each BZ-vector in k-space. I then input this into Keith's kroute script to generate the route. Text is deleted from the output file and it is amended to the IBZKPT of the previous run. The number of k-points at the top of the file must be changed.: 
+        - As this is a computationally demanding calculation, we do not want to overkill on the density of k-points along high symmetry lines. I have found that 0.02 angstrom spacing gives accurate results but this is system dependant. 
+        - To generate k-points at a set spacing I use my [spacetools.py] (https://github.com/lucydot/scripts/blob/master/bitsbobs/spacetools.py) script which gives the number of k-points in the first leg of the kroute and the length of each BZ-vector in k-space.
+        - I then input this into Keith's kroute fortran script to generate the route. 
+        - There are other scripts for calculating k-routes also available [here] (https://github.com/keeeto/kpoints-brillouin/blob/master/kpoints-bz-vasp.py). 
+        - New k-route is amended to the IBZKPT of the previous run. Make sure to delete any lines which shouldn't be read by vasp. The number of k-points at the top of the file must be changed.: 
 
             `spacetools --space real --vectors 0.5,0.5,0.0 0.5,0.0,-0.5 0.0,0.5,-0.5 -m 5.6536 -d 0.02 -p 0.5 0.0 0.5`
 
@@ -33,11 +37,11 @@
         - Request bigmem nodes (128GB RAM) on Archer with 
         `-l select=[nodes]:bigmem=true` 
 
-*  Step three: Post-processing
+* **Step three: Post-processing**
 
     - Use Jonathan's scripts for generating bandstructures. 
-        - Run script 'bandenergies' to generate two output files
-        - Amend the script 'bandstructure':
+        - Run script [BandEnergies.py](https://github.com/lucydot/scripts/blob/master/vaspscripts/BandEnergies.py) to generate two output files
+        - Amend the script [BandStructure.py](https://github.com/lucydot/scripts/blob/master/vaspscripts/BandStructure.py):
             - change output filename and title on graph
             - change high symmetry points
             - change the (reciprocal) lattice vectors. You can get these using spacetools.py. Example:
@@ -47,7 +51,7 @@
 
     - [Output bandstructure found here] (https://github.com/lucydot/wiki/blob/master/bs_hybrid_SoC/bs_CdTe_hybrid_SoC.png).
 
-Question: Is it better to get WAVECAR from non-hybrid bandstructure and then use this as starting calculation in hybrid bandstructure? It gives errors on the first electronic loop for me: "PZSTEIN parameter number 4 had an illegal value"
+nb: I'd like to try taking a pre-converged WAVECAR from non-hybrid bandstructure and then use this as starting calculation in hybrid bandstructure but unfortunately it gives errors on the first electronic loop for me: "PZSTEIN parameter number 4 had an illegal value"
 
 Sources:
 
