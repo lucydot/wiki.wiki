@@ -17,7 +17,7 @@
     - INCAR settings as above plus:
         - `NELMIN = 5` (VASP terminates when total energy is converged. Our new KPOINTS have zero weighting so do not contribute to total energy - so we must force VASP to do minimum number of steps)
     - KPAR:
-        - As this is a computationally demanding calculation, we do not want to overkill on the density of k-points along high symmetry lines. I have found that 0.02 angstrom spacing gives accurate results but this is system dependant. 
+        - I have found that 0.02 angstrom spacing gives converged results for effective mass but this is system and property dependant. 
         - To generate k-points at a set spacing I use my [spacetools.py] (https://github.com/lucydot/scripts/blob/master/bitsbobs/spacetools.py) script which gives the number of k-points in the first leg of the kroute and the length of each BZ-vector in k-space.
         - I then input this into Keith's kroute fortran script to generate the route. 
         - There are other scripts for calculating k-routes also available [here] (https://github.com/keeeto/kpoints-brillouin/blob/master/kpoints-bz-vasp.py). 
