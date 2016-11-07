@@ -1,6 +1,6 @@
 * **Step one: Generate IBZKPT**
 
-    - This does not need to finish,  we just need to generate IBZKPT (Unlike DFT calculations, a Hartee-Fock calculation can NOT be continued from an existing CHGCAR file since the non-local exchange is not determined by the charge density but by the density matrix and/or the KS-orbitals). [Input files found here](https://github.com/lucydot/wiki/blob/master/bs_hybrid_SoC/input_one.tgz).
+    - This does not need to finish,  we just need to generate IBZKPT (Unlike DFT calculations, a Hartee-Fock calculation can NOT be continued from an existing CHGCAR file since the non-local exchange is not determined by the charge density but by the density matrix and/or the KS-orbitals). [Example input files found here](https://github.com/lucydot/wiki/blob/master/bs_hybrid_SoC/input_one.tgz).
 
     - INCAR settings:
         - `ISYM = 0` as spin-oribt coupling can lower the symmetry
@@ -11,7 +11,7 @@
 
 * **Step two: Band structure calculation**
 
-    - [Input files found here](https://github.com/lucydot/wiki/blob/master/bs_hybrid_SoC/input_two.tgz).
+    - [Example input files found here](https://github.com/lucydot/wiki/blob/master/bs_hybrid_SoC/input_two.tgz).
 
     - IBZKPT from self consistent run becomes KPOINTS for this run.
     - INCAR settings as above plus:
